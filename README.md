@@ -137,6 +137,10 @@ The following individual skills are imported or referenced from other repositori
 - [`performance-optimization`](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md): measure-first performance investigation and before/after verification. Use as a source for extending `smoke-testing-web-games` or `maximizing-game-feel` with performance gates, replacing general Web-app targets with game-relevant frame time, input latency, memory growth, load size, and representative-device budgets.
 - [`systematic-debugging`](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md): root-cause-first debugging workflow for bugs, test failures, and unexpected behavior. Not installed by default: it claims every technical issue as its trigger, so it outranks `localizing-game-state-divergence`, `adversarially-validating-game-repairs`, `smoke-testing-web-games`, and `probing-web-game-mechanics` rather than complementing them, and its Phase 4 points at `superpowers:` sibling skills this repository does not carry. Pull it by name (`install-external-skills.sh systematic-debugging`) for non-game work, or for crashes, build failures, and multi-component boundary isolation, which the local debugging skills deliberately exclude.
 
+## Claude Code Project Skills
+
+[`caveman`](.claude/skills/caveman/SKILL.md) (from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/blob/v5.1.0/skills/caveman/SKILL.md) v5.1.0) lives under `.claude/skills/` rather than `.agents/skills/`, so Claude Code loads it as a project skill for sessions in this repository. It switches replies to a terse style that keeps every technical fact; turn it on with `/caveman` or "be brief" and off with "stop caveman" or "normal mode". It is not part of the bundled catalog or plugin distributions, and `tools/check-readme-skills.sh` does not track it.
+
 ## Repository Tools
 
 - `tools/install-external-skills.sh` — stage and validate supported external skills before replacing `.agents/skills/<name>/`; failed updates preserve the installed version. Reference-only entries above are not automatic targets.

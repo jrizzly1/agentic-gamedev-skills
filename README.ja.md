@@ -133,6 +133,10 @@ GitHub 公開後、Claude Code では `abagames/agentic-gamedev-skills` を mark
 - [`performance-optimization`](https://github.com/addyosmani/agent-skills/blob/main/skills/performance-optimization/SKILL.md): 計測優先の performance 調査と変更前後の検証。`smoke-testing-web-games` または `maximizing-game-feel` に performance gate を拡張する素材とし、汎用 Web application 向け指標は frame time、入力遅延、memory 増加、load size、代表的な device の budget などゲーム向け指標に置き換える。
 - [`systematic-debugging`](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md): バグ、テスト失敗、想定外挙動に対する根本原因優先のデバッグ workflow。既定ではインストールしない。あらゆる技術的問題を trigger として主張するため、`localizing-game-state-divergence`、`adversarially-validating-game-repairs`、`smoke-testing-web-games`、`probing-web-game-mechanics` を補完せず上書きしてしまい、Phase 4 がこのリポジトリに存在しない `superpowers:` 系 skill を参照する。ゲーム以外の作業や、ローカルのデバッグ skill が意図的に対象外としている crash・build 失敗・多コンポーネント境界の切り分けが必要な場合に、名前を指定して取得する(`install-external-skills.sh systematic-debugging`)。
 
+## Claude Code プロジェクト Skill
+
+[`caveman`](.claude/skills/caveman/SKILL.md)([JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/blob/v5.1.0/skills/caveman/SKILL.md) v5.1.0 より取得)は `.agents/skills/` ではなく `.claude/skills/` に置き、このリポジトリでの Claude Code セッションにプロジェクト skill として読み込ませる。技術的な事実をすべて残したまま応答を簡潔な文体に切り替える。`/caveman` や "be brief" で有効化し、"stop caveman" または "normal mode" で解除する。同梱 skill 一覧と plugin 配布には含まれず、`tools/check-readme-skills.sh` の照合対象外。
+
 ## リポジトリツール
 
 - `tools/install-external-skills.sh`: 対応済みの外部 skill を段階配置先へ取得・検証してから `.agents/skills/<name>/` を置き換える。失敗時は導入済み版を保持する。参照のみの項目は自動取得の対象外。
